@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GEEK</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0d0d;--mut:#6c6c6c;--bl:#cfe8ff;--bl2:#79bdf2;--ln:#dedede}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#fff;color:var(--ink);font:15px Rubik,system-ui,sans-serif;padding-bottom:100px;background-image:radial-gradient(#0000000d 1px,transparent 1.2px);background-size:7px 7px}
+button,input{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.top img{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.top b{font:italic 800 19px Rubik;display:block;line-height:1}.top small,.mut{color:var(--mut)}
+.top i{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--bl2);opacity:0}
+body.ld .top i{opacity:1;animation:p 1s infinite}@keyframes p{50%{opacity:.2}}
+main{padding:0 14px}
+.hero{position:relative;height:140px;border-radius:18px;border:1.5px solid var(--ink);overflow:hidden;background:#fff radial-gradient(#00000022 1px,transparent 1.3px);background-size:6px 6px;display:flex;align-items:center;padding:0 14px;margin-bottom:6px}
+.hero>img{position:absolute;right:-20px;top:50%;transform:translateY(-50%);height:165px;width:165px;border-radius:50%}
+.brush{position:relative;display:inline-block;background:var(--ink);color:#fff;font:italic 800 23px/1.05 Rubik;text-transform:uppercase;padding:12px 22px 12px 16px;transform:rotate(-5deg);clip-path:polygon(0 8%,6% 0,96% 6%,100% 40%,97% 100%,3% 94%)}
+.hero small{display:block;font:500 10px Rubik;letter-spacing:2px;margin-top:8px;text-transform:uppercase}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button,.bk,.tile,.ord button,.sel{border:1px solid var(--ln);background:#fff;border-radius:20px;padding:9px 16px;white-space:nowrap}
+.chips i{font-style:normal;color:var(--mut);margin-left:6px}
+.on{background:var(--bl)!important;border-color:var(--bl2)!important}
+.in{width:100%;padding:12px;border-radius:14px;border:1px solid var(--ln);background:#fff;margin:6px 0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}h2,h3{margin:8px 0;font-style:italic;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.card{border:1px solid var(--ln);border-radius:18px;background:#fff;overflow:hidden}.card.d{opacity:.45}
+.pic{aspect-ratio:1;background:#f2f2f2 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:12px}
+.t{padding:8px 10px}.nm{font-weight:500;line-height:1.2;min-height:36px}
+.pb{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.pb b{font-size:17px}
+.bag{background:var(--ink);color:#fff;border-radius:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.ph{width:100%;border-radius:18px;margin-bottom:8px}.qr{background:#fff;border:1px solid var(--ln);padding:12px;width:100%;border-radius:18px;margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.tile{border-radius:16px;text-align:left;padding:12px;border-width:1.5px}.tile b{display:block;font:italic 800 30px Rubik;margin-top:2px}.tile small{color:var(--mut)}
+.hang{display:flex;justify-content:space-between;align-items:center;border:1.5px dashed var(--ink);border-radius:16px;padding:10px 14px;background:#fff}.hang b{font:italic 800 28px Rubik}
+.row,.ord{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--ln);padding:11px 0}
+.ord{border:1px solid var(--ln);border-radius:16px;padding:11px 12px;margin:8px 0;background:#fff}
+.ord>div{flex:1}.ord button{border-radius:12px;padding:10px 14px;font-size:18px}.ord .ok{background:var(--bl);border-color:var(--bl2)}
+label{display:block;margin:12px 0 4px;color:var(--mut)}label input[type=file]{margin-top:6px;width:100%}
+.cta{width:100%;padding:15px;border:1.5px solid var(--ink);border-radius:16px;background:var(--bl);font:italic 800 17px Rubik;margin-top:12px}
+.cta.g{background:#fff;font-style:normal;font-weight:500}.cta.r{border-color:#d33;color:#d33;background:#fff}
+.lr{display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px solid var(--ln)}
+.pf{text-align:center}.pf img{width:110px;height:110px;border-radius:50%;border:3px solid var(--bl2)}
+.sel{padding:8px 12px;border-radius:12px}
+nav{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;background:#fffffff2;border:1.5px solid var(--ink);border-radius:24px;padding:5px;backdrop-filter:blur(8px);z-index:9}
+nav button{flex:1;border:0;background:none;padding:7px 0;border-radius:18px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body><div id="a"></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbxiha5giJe2KD97muuuA8Kz_9K8UzRUIfGdSmRYI7od6riqQ0xYh13Y1Op17ECnAnUe/exec';
+const tg=Telegram.WebApp,$=document.getElementById('a'),S=['S','M','L','XL','2XL','3XL'],SV=['Авито','СДЭК','Почта','Яндекс','5Post','Wildberries'];
+tg.ready();tg.expand();try{tg.setHeaderColor('#ffffff');tg.setBackgroundColor('#ffffff')}catch(e){}
+let D={p:[],o:[],r:[]};try{D=JSON.parse(localStorage.gd)||D}catch(e){}
+let T='cat',F={c:'',q:'',st:'новый',sv:'',rs:'ждёт',mode:''},PER='month',sel={},form=false;
+const call=async(a,d={})=>{const r=await(await fetch(API,{method:'POST',body:JSON.stringify({a,initData:tg.initData,...d})})).json();if(!r.ok)throw new Error(r.e);return r.r};
+const rub=n=>Math.round(n).toLocaleString('ru')+' ₽',fd=i=>new Date(i).toLocaleString('ru',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const im=id=>id?`https://drive.google.com/thumbnail?id=${id}&sz=w1000`:'',today=i=>new Date(i).toDateString()===new Date().toDateString();
+const keep=()=>{try{localStorage.gd=JSON.stringify(D)}catch(e){}},val=id=>document.getElementById(id).value,me=()=>(tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.first_name)||'';
+const IC={cat:'<rect x=4 y=4 width=6 height=6 rx=1 /><rect x=14 y=4 width=6 height=6 rx=1 /><rect x=4 y=14 width=6 height=6 rx=1 /><rect x=14 y=14 width=6 height=6 rx=1 />',ord:'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>',ret:'<path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/>',prof:'<circle cx=12 cy=8 r=4 /><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+const NAV=[['cat','Каталог'],['ord','Заказы'],['ret','Возвраты'],['prof','Профиль']];
+function shell(h){$.innerHTML=`<div class=top><img src="logo.png" alt=""><div><b>GEEK</b><small>Магазин одежды</small></div><i></i></div><main>${h}</main><nav>${NAV.map(([k,n])=>`<button class="${T==k?'on':''}" onclick="nav('${k}')"><svg viewBox="0 0 24 24">${IC[k]}</svg>${n}</button>`).join('')}</nav>`}
+const hero=(t,s)=>`<div class=hero><div><span class=brush>${t}</span><small>${s}</small></div><img src="logo.png" alt=""></div>`;
+const nav=t=>{F.mode='';go(t)},go=t=>{T=t;form=false;render()},render=()=>{if(document.activeElement&&document.activeElement.id==='q')return;({cat,ord,ret,prof})[T]()};
+async function refresh(){document.body.classList.add('ld');try{D=await call('init');keep();if(!form)render()}catch(e){if(!D.p.length)alert(e.message)}document.body.classList.remove('ld')}
+const lock=id=>{const b=document.getElementById(id);b.disabled=true;b.dataset.t=b.textContent;b.textContent='Отправляю…'},unlock=id=>{const b=document.getElementById(id);b.disabled=false;b.textContent=b.dataset.t};
+const pk=(b,k,v)=>{sel[k]=v;[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+const img=(k,i)=>{const f=i.files[0];if(!f)return;const m=new Image();m.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,1000/Math.max(m.width,m.height));c.width=m.width*s;c.height=m.height*s;c.getContext('2d').drawImage(m,0,0,c.width,c.height);sel[k]=c.toDataURL('image/jpeg',.75);document.getElementById('f_'+k).textContent='✓ фото добавлено'};m.src=URL.createObjectURL(f)};
+const svc=()=>`<label>Пункт выдачи</label><div class=chips style="flex-wrap:wrap">${SV.map(v=>`<button onclick="pk(this,'service','${v}')">${v}</button>`).join('')}</div>`;
+const fileIn=(k,t)=>`<label>${t} <b id=f_${k} class=mut></b><input type=file accept="image/*" onchange="img('${k}',this)"></label>`;
+
+/* КАТАЛОГ */
+function cat(){const C=[...new Set(D.p.map(r=>r[1]))];
+shell((F.mode==='ret'?hero('Возврат','Выбери товар для возврата'):hero('Новая коллекция','Пуховики · Куртки · Худи'))+
+`<div class=chips>${['',...C].map(c=>`<button class="${F.c===c?'on':''}" onclick="F.c='${c}';cat()">${c||'Все'}</button>`).join('')}</div>
+<input class=in id=q placeholder="Поиск" value="${F.q}" oninput="grid()"><div class=hd><h3>Каталог</h3><span id=cn class=mut></span></div><div id=g class=grid>${D.p.length?'':'<p class=mut>Загружаю…</p>'}</div>`);grid()}
+function grid(){F.q=val('q');const q=F.q.toLowerCase(),L=D.p.filter(r=>(!F.c||r[1]===F.c)&&r[2].toLowerCase().includes(q)),R=F.mode==='ret';
+document.getElementById('cn').textContent=L.length+' товаров';
+document.getElementById('g').innerHTML=L.map(r=>{const n=r.slice(3,9).reduce((a,b)=>a+b,0),ok=n||R;
+return `<div class="card ${ok?'':'d'}" ${ok?`onclick="pick('${r[0]}')"`:''}><div class=pic style="${r[10]?`background-image:url('${r[10]}')`:''}">${r[10]?'':'нет фото'}</div><div class=t><div class=nm>${r[2]}</div><small class=mut>${r.slice(3,9).map((x,i)=>x>0?S[i]+' '+x:'').filter(Boolean).join(' · ')||'нет в наличии'}</small><div class=pb><b>${rub(r[9])}</b><span class=bag>+</span></div></div></div>`}).join('')}
+const pick=id=>F.mode==='ret'?retf(id):ordf(id);
+
+/* ОФОРМЛЕНИЕ ЗАКАЗА */
+function ordf(id){const r=D.p.find(x=>x[0]===id);sel={id,paid:true,service:''};form=true;
+shell(`<button class=bk onclick="go('cat')">← Каталог</button><div style="height:8px"></div>${r[10]?`<img class=ph src="${r[10]}">`:''}<h2>${r[2]}</h2>
+<div class=chips>${r.slice(3,9).map((x,i)=>x>0?`<button onclick="pk(this,'size','${S[i]}')">${S[i]} · ${x}</button>`:'').join('')}</div>
+<label>Цена продажи</label><input class=in id=p type=number value="${r[9]}">
+<div class=chips><button class=on onclick="pk(this,'paid',true)">Оплачен</button><button onclick="pk(this,'paid',false)">Ждёт оплаты</button></div>
+${svc()}${fileIn('qr','QR-код отправления')}${fileIn('item','QR-код товара')}
+<button id=go class=cta onclick="send()">Оформить заказ</button>`)}
+async function send(){const p=val('p');
+if(!sel.size||!p||!sel.service||!sel.qr||!sel.item)return alert('Выбери размер и пункт выдачи, укажи цену и приложи оба фото');
+lock('go');
+try{const r=await call('order',{...sel,price:p}),pr=D.p.find(x=>x[0]===sel.id);if(pr)pr[3+S.indexOf(sel.size)]=Math.max(0,pr[3+S.indexOf(sel.size)]-1);
+D.o.unshift([r.id,new Date().toISOString(),r.name,sel.size,+p,r.qr,r.item,r.st,sel.service,'',me()]);keep();F.st=r.st;F.sv='';go('ord')}
+catch(e){alert(e.message);unlock('go')}}
+
+/* ЗАКАЗЫ */
+const hang=()=>D.o.filter(o=>o[7]==='новый'||o[7]==='ждёт оплаты').length;
+function ord(){const c=s=>D.o.filter(o=>o[7]===s),td=s=>c(s).filter(o=>today(o[1])).length,inSt=o=>!F.st||o[7]===F.st,L=D.o.filter(o=>inSt(o)&&(!F.sv||o[8]===F.sv));
+const T4=[['новый','К отправке'],['ждёт оплаты','Ждут оплаты'],['отправлен','Отправлены'],['','Все заказы']];
+shell(hero('Мои заказы','Висит: '+hang())+`<div class=tiles>${T4.map(([s,n])=>`<button class="tile ${F.st===s?'on':''}" onclick="F.st='${s}';ord()">${n}<b>${s?c(s).length:D.o.length}</b><small>+${s?td(s):D.o.filter(o=>today(o[1])).length} сегодня</small></button>`).join('')}</div>
+<button class="cta" onclick="nav('cat')">+ Добавить заказ</button>
+<div class=chips>${['',...SV].map(v=>`<button class="${F.sv===v?'on':''}" onclick="F.sv='${v}';ord()">${v||'Все ПВЗ'}<i>${D.o.filter(o=>inSt(o)&&(!v||o[8]===v)).length}</i></button>`).join('')}</div>
+<h3>История заказов</h3>${L.map(o=>`<div class=ord><div onclick="odet('${o[0]}')"><b>${o[2]}</b> · ${o[3]}<br><small class=mut>${o[8]||'—'} · ${rub(o[4])} · ${fd(o[1])}</small></div>${o[7]==='новый'?`<button class=ok onclick="setSt('${o[0]}','отправлен')">✓</button>`:o[7]==='ждёт оплаты'?`<button onclick="setSt('${o[0]}','новый')">₽</button>`:`<button onclick="setSt('${o[0]}','новый')">↩</button>`}</div>`).join('')||'<p class=mut style="text-align:center;margin:26px 0">Здесь пусто. Можно выдохнуть 🚬</p>'}`)}
+async function setSt(id,s){const o=D.o.find(x=>x[0]===id),old=[o[7],o[9]];o[7]=s;o[9]=s==='отправлен'?new Date().toISOString():'';keep();render();
+try{await call('setStatus',{id,status:s})}catch(e){o[7]=old[0];o[9]=old[1];keep();render();alert(e.message)}}
+function odet(id){const o=D.o.find(x=>x[0]===id);form=true;
+shell(`<button class=bk onclick="go('ord')">← Заказы</button><h2>${o[2]} · ${o[3]}</h2><p class=mut>${o[8]||'—'} · ${rub(o[4])} · ${fd(o[1])} · ${o[7]}</p>
+<img class=qr src="${im(o[5])}" alt=""><img class=ph src="${im(o[6])}" alt=""><button class="cta r" onclick="cancelO('${o[0]}')">Заказ отменён</button>`)}
+async function cancelO(id){if(!confirm('Отменить заказ? Товар вернётся в наличие.'))return;
+try{await call('cancel',{id});D.o=D.o.filter(x=>x[0]!==id);keep();go('ord');refresh()}catch(e){alert(e.message)}}
+
+/* ВОЗВРАТЫ */
+function ret(){const c=s=>D.r.filter(r=>r[8]===s).length,L=D.r.filter(r=>r[8]===F.rs&&(!F.sv||r[7]===F.sv));
+shell(hero('Возвраты','К получению: '+c('ждёт'))+`<div class=tiles>${[['ждёт','К получению'],['забран','История']].map(([s,n])=>`<button class="tile ${F.rs===s?'on':''}" onclick="F.rs='${s}';ret()">${n}<b>${c(s)}</b></button>`).join('')}</div>
+<button class=cta onclick="F.mode='ret';go('cat')">+ Оформить возврат</button>
+<div class=chips>${['',...SV].map(v=>`<button class="${F.sv===v?'on':''}" onclick="F.sv='${v}';ret()">${v||'Все ПВЗ'}<i>${D.r.filter(r=>r[8]===F.rs&&(!v||r[7]===v)).length}</i></button>`).join('')}</div>
+${L.map(r=>`<div class=ord><div onclick="rdet('${r[0]}')"><b>${r[2]}</b> · ${r[3]}<br><small class=mut>${r[7]} · ${rub(r[4])}${r[5]?' · код '+r[5]:''} · ${fd(r[1])}</small></div>${r[8]==='ждёт'?`<button class=ok onclick="pickR('${r[0]}')">✓</button>`:''}</div>`).join('')||'<p class=mut style="text-align:center;margin:26px 0">Возвратов нет</p>'}`)}
+function retf(id){const r=D.p.find(x=>x[0]===id);sel={id,service:''};form=true;
+shell(`<button class=bk onclick="go('cat')">← Каталог</button><h2>Возврат: ${r[2]}</h2>
+<div class=chips>${S.map(s=>`<button onclick="pk(this,'size','${s}')">${s}</button>`).join('')}</div>
+<label>Цена возврата</label><input class=in id=p type=number value="${r[9]}"><label>Код получения возврата (если есть)</label><input class=in id=cd>
+${svc()}${fileIn('qr','QR-код для получения возврата')}<button id=go class=cta onclick="sendR()">Оформить возврат</button>`)}
+async function sendR(){const p=val('p');if(!sel.size||!p||!sel.service||!sel.qr)return alert('Выбери размер и службу, укажи цену и приложи фото QR-кода');
+lock('go');try{const r=await call('addReturn',{...sel,price:p,code:val('cd')});
+D.r.unshift([r.id,new Date().toISOString(),r.name,sel.size,+p,val('cd'),r.qr,sel.service,'ждёт',me(),'']);keep();F.mode='';F.rs='ждёт';F.sv='';go('ret');refresh()}
+catch(e){alert(e.message);unlock('go')}}
+async function pickR(id){const r=D.r.find(x=>x[0]===id);r[8]='забран';keep();render();
+try{await call('pickReturn',{id});refresh()}catch(e){r[8]='ждёт';keep();render();alert(e.message)}}
+function rdet(id){const r=D.r.find(x=>x[0]===id);form=true;
+shell(`<button class=bk onclick="go('ret')">← Возвраты</button><h2>${r[2]} · ${r[3]}</h2><p class=mut>${r[7]} · ${rub(r[4])} · ${r[8]==='ждёт'?'ждёт получения':'забран'}</p>${r[5]?`<h3>Код: ${r[5]}</h3>`:''}<img class=qr src="${im(r[6])}" alt="">`)}
+
+/* ПРОФИЛЬ */
+function prof(){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),from={today:t0,week:new Date(t0-6*864e5),month:new Date(n.getFullYear(),n.getMonth(),1),all:new Date(0)}[PER];
+const O=D.o.filter(o=>new Date(o[1])>=from),R=D.r.filter(r=>new Date(r[1])>=from),os=O.reduce((a,o)=>a+o[4],0),rs=R.reduce((a,r)=>a+r[4],0);
+const top=f=>Object.entries(O.reduce((m,o)=>(m[f(o)]=(m[f(o)]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>`<div class=row><span>${k}</span><b>${v}</b></div>`).join('')||'<p class=mut>Пока нет данных</p>';
+shell(`<div class=pf><img src="logo.png" alt=""><h2>Профиль</h2><p class=mut style="margin-top:-6px">Партнёр магазина GEEK</p></div>
+<div class=hang><span class=mut>Всего висит заказов</span><b>${hang()}</b></div>
+<div style="margin-top:8px"><div class=lr onclick="alert('${me()}\\nTelegram ID: ${tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user.id:''}')"><span>Мои данные</span><span>›</span></div><div class=lr onclick="alert('${SV.join(', ')}')"><span>Службы доставки</span><span>›</span></div></div>
+<div class=hd><h2>Аналитика</h2><select class=sel onchange="PER=this.value;prof()">${[['today','За день'],['week','За неделю'],['month','За месяц'],['all','За всё время']].map(([k,t])=>`<option value=${k} ${PER===k?'selected':''}>${t}</option>`).join('')}</select></div>
+<div class=tiles><div class=tile>Заказов<b>${O.length}</b></div><div class=tile>Сумма за вычетом возвратов<b style="font-size:21px">${rub(os-rs)}</b></div><div class=tile>Средний чек<b style="font-size:21px">${rub(O.length?os/O.length:0)}</b></div><div class=tile>Возвраты<b>${R.length}</b><small>${rub(rs)}</small></div></div>
+<h3>По пунктам выдачи</h3>${top(o=>o[8]||'—')}<h3>Что берут чаще</h3>${top(o=>o[2])}<h3>Размеры</h3>${top(o=>o[3])}`)}
+
+go('cat');refresh();
+</script></body></html>
